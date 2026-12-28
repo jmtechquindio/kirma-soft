@@ -23,6 +23,31 @@
   let { form } = $props();
   let loading = $state(false);
   let success = $state(false);
+  let mobileMenuOpen = $state(false);
+
+  function handleStaticContact(e: SubmitEvent) {
+    e.preventDefault();
+    const formEl = e.currentTarget as HTMLFormElement;
+    const data = new FormData(formEl);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const company = String(data.get('company') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    const lines = [
+      `Hola Kirma Soft, soy ${name}.`,
+      email ? `Correo: ${email}` : '',
+      company ? `Empresa: ${company}` : '',
+      service ? `Servicio de interés: ${service}` : '',
+      message ? `Mensaje: ${message}` : ''
+    ].filter(Boolean);
+
+    const waUrl = `https://wa.me/573212257107?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    success = true;
+    formEl.reset();
+  }
 
   // Stats Counters (Static for now, matches legacy)
   const stats = [
@@ -137,7 +162,30 @@
           Contacto
         </a>
       </div>
+
+      <button
+        type="button"
+        onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+        class="md:hidden px-3 py-2 rounded-lg border border-[#68ded2]/25 text-white text-xs font-bold tracking-wider uppercase hover:bg-white/5"
+        aria-label="Abrir menú de navegación"
+        aria-expanded={mobileMenuOpen}
+      >
+        {mobileMenuOpen ? 'Cerrar' : 'Menú'}
+      </button>
     </div>
+
+    {#if mobileMenuOpen}
+      <div class="md:hidden border-t border-[#68ded2]/15 bg-[#0d2431]/95 backdrop-blur-xl px-6 py-4 flex flex-col gap-2">
+        <a href="#services" onclick={() => (mobileMenuOpen = false)} class="py-2 text-sm text-gray-300 hover:text-white">Servicios</a>
+        <a href="#casos" onclick={() => (mobileMenuOpen = false)} class="py-2 text-sm text-gray-300 hover:text-white">Casos</a>
+        <a href="#proceso" onclick={() => (mobileMenuOpen = false)} class="py-2 text-sm text-gray-300 hover:text-white">Proceso</a>
+        <a href="#nosotros" onclick={() => (mobileMenuOpen = false)} class="py-2 text-sm text-gray-300 hover:text-white">Nosotros</a>
+        <a href="/portafolio/" data-sveltekit-reload class="py-2 text-sm font-semibold text-accent">Portafolio</a>
+        <a href="#contact" onclick={() => (mobileMenuOpen = false)} class="mt-2 py-2.5 text-center bg-gradient-to-r from-accent to-accent-orange rounded-lg text-sm font-bold text-black">
+          Contacto
+        </a>
+      </div>
+    {/if}
   </nav>
 
   <!-- Hero Section -->
@@ -440,15 +488,15 @@
             <div class="bg-white/[0.03] border border-white/5 p-10 rounded-[2.5rem] backdrop-blur-2xl shadow-3xl relative z-10 overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent pointer-events-none"></div>
 
-                {#if form?.success}
+                {#if form?.success || success}
                     <div class="text-center py-20 animate-scale-in">
                         <div class="w-24 h-24 bg-accent rounded-full flex items-center justify-center text-black mx-auto mb-8 shadow-3xl shadow-accent/20">
                             <Check size={48} strokeWidth={3} />
                         </div>
-                        <h3 class="text-3xl font-black text-white mb-4 tracking-tight">¡Mensaje Enviado!</h3>
-                        <p class="text-gray-400">Te contactaremos en menos de 24 horas.</p>
+                        <h3 class="text-3xl font-black text-white mb-4 tracking-tight">¡Solicitud lista!</h3>
+                        <p class="text-gray-300">Se abrió WhatsApp con tu mensaje listo para enviar. También te responderemos en menos de 24 horas.</p>
                         <button 
-                            onclick={() => location.reload()}
+                            onclick={() => (success = false)}
                             class="mt-10 px-8 py-3 glass-card rounded-xl text-xs font-bold text-accent uppercase tracking-widest hover:bg-accent/10 transition-all"
                         >
                             Enviar otro →
@@ -456,15 +504,7 @@
                     </div>
                 {:else}
                     <form 
-                        method="POST" 
-                        action="?/createLead"
-                        use:enhance={() => {
-                            loading = true;
-                            return async ({ update }) => {
-                                loading = false;
-                                update();
-                            };
-                        }}
+                        onsubmit={handleStaticContact}
                         class="space-y-6 relative z-10"
                     >
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -478,7 +518,7 @@
                                         type="text" 
                                         placeholder="Tu nombre" 
                                         required
-                                        class="w-full bg-[#050507] border border-white/5 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-700"
+                                        class="w-full bg-[#0a1c26] border border-[#68ded2]/15 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-500"
                                     />
                                 </div>
                             </div>
@@ -492,7 +532,7 @@
                                         type="email" 
                                         placeholder="tu@empresa.com" 
                                         required
-                                        class="w-full bg-[#050507] border border-white/5 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-700"
+                                        class="w-full bg-[#0a1c26] border border-[#68ded2]/15 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-500"
                                     />
                                 </div>
                             </div>
@@ -507,7 +547,7 @@
                                     name="company" 
                                     type="text" 
                                     placeholder="Nombre de tu empresa" 
-                                    class="w-full bg-[#050507] border border-white/5 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-700"
+                                    class="w-full bg-[#0a1c26] border border-[#68ded2]/15 rounded-xl py-4 pl-12 pr-4 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-500"
                                 />
                             </div>
                         </div>
@@ -519,7 +559,7 @@
                                 <select 
                                     id="service"
                                     name="service" 
-                                    class="w-full bg-[#050507] border border-white/5 rounded-xl py-4 pl-12 pr-10 text-sm text-white focus:border-accent ring-0 outline-none transition-all appearance-none"
+                                    class="w-full bg-[#0a1c26] border border-[#68ded2]/15 rounded-xl py-4 pl-12 pr-10 text-sm text-white focus:border-accent ring-0 outline-none transition-all appearance-none"
                                 >
                                     <option value="">Selecciona un servicio...</option>
                                     <option value="automatizacion">Automatización de Procesos</option>
@@ -541,7 +581,7 @@
                                 placeholder="Cuéntanos brevemente sobre tu proyecto o desafío..." 
                                 rows="4" 
                                 required
-                                class="w-full bg-[#050507] border border-white/5 rounded-xl p-5 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-700 resize-none"
+                                class="w-full bg-[#0a1c26] border border-[#68ded2]/15 rounded-xl p-5 text-sm text-white focus:border-accent ring-0 outline-none transition-all placeholder:text-gray-500 resize-none"
                             ></textarea>
                         </div>
 
@@ -577,8 +617,8 @@
                         <circle cx="20" cy="20" r="4" fill="url(#logoGradFooter)"/>
                         <defs>
                           <linearGradient id="logoGradFooter" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFB800"/>
-                            <stop offset="100%" stop-color="#FF6B00"/>
+                            <stop offset="0%" stop-color="#68ded2"/>
+                            <stop offset="100%" stop-color="#f4bb60"/>
                           </linearGradient>
                         </defs>
                     </svg>
@@ -598,6 +638,7 @@
                 <li><a href="#casos" class="text-gray-500 hover:text-accent text-sm transition-all focus:outline-none focus:text-accent">Casos de uso</a></li>
                 <li><a href="#proceso" class="text-gray-500 hover:text-accent text-sm transition-all focus:outline-none focus:text-accent">Metodología</a></li>
                 <li><a href="#nosotros" class="text-gray-500 hover:text-accent text-sm transition-all focus:outline-none focus:text-accent">Nosotros</a></li>
+                <li><a href="/portafolio/" data-sveltekit-reload class="text-gray-500 hover:text-accent text-sm transition-all focus:outline-none focus:text-accent">Portafolio</a></li>
             </ul>
         </div>
 
@@ -648,7 +689,7 @@
 <style>
   :global(html) {
     scroll-behavior: smooth;
-    background-color: #050507;
+    background-color: #0d2431;
   }
   
   .animate-spin-slow {
