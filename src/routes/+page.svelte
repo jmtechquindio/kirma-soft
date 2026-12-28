@@ -542,7 +542,7 @@
                     </div>
                     <div>
                         <div class="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest mb-1">Escríbenos</div>
-                        <span class="text-white font-bold text-lg">contacto@kirma.soft</span>
+                        <a href="mailto:kirmatechquindio@gmail.com" class="text-white font-bold text-lg hover:text-accent transition-colors">kirmatechquindio@gmail.com</a>
                     </div>
                 </div>
                 <div class="flex items-center gap-6 group">
