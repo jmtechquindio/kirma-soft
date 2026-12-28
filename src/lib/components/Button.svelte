@@ -1,11 +1,21 @@
 <script lang="ts">
-  let { 
-    type = "button", 
-    variant = "primary", 
-    size = "md", 
-    children, 
-    ...props 
-  } = $props();
+  import type { Snippet } from 'svelte';
+
+  interface Props {
+    type?: 'button' | 'submit' | 'reset';
+    variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+    size?: 'sm' | 'md' | 'lg';
+    children: Snippet;
+    [key: string]: unknown;
+  }
+
+  let {
+    type = 'button',
+    variant = 'primary',
+    size = 'md',
+    children,
+    ...props
+  }: Props = $props();
 
   const base = "inline-flex items-center justify-center font-medium transition-colors rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
   

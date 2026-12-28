@@ -1,6 +1,6 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  let isLogin = true;
+  let isLogin = $state(true);
   let { form } = $props();
 </script>
 
@@ -42,7 +42,7 @@
       <button 
         type="button" 
         class="text-sm text-orange-500 hover:text-orange-400"
-        on:click={() => isLogin = !isLogin}
+        onclick={() => isLogin = !isLogin}
       >
         {isLogin ? '¿No tienes cuenta? Registrate' : '¿Ya tienes cuenta? Inicia sesión'}
       </button>

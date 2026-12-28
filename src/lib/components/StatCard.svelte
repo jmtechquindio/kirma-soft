@@ -1,7 +1,7 @@
 <script lang="ts">
   let { title, value, trend, icon } = $props();
 
-  const trendColor = trend > 0 ? "text-green-400" : "text-red-400";
+  const trendColor = $derived(trend > 0 ? "text-green-400" : "text-red-400");
 </script>
 
 <div class="p-6 bg-gray-800 border border-gray-700 rounded-xl shadow-lg">

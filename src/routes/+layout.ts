@@ -1,4 +1,4 @@
-import { createBrowserClient, isBrowser, parseCookies } from '@supabase/ssr';
+import { createBrowserClient } from '@supabase/ssr';
 import type { LayoutLoad } from './$types';
 import { env } from '$env/dynamic/public';
 

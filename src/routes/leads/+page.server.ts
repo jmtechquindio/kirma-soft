@@ -3,11 +3,11 @@ import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ locals: { safeGetSession } }) => {
-  const { session } = await safeGetSession();
+  const { session, user } = await safeGetSession();
   if (!session) {
     throw redirect(303, '/auth');
   }
 
   const leads = await leadService.getAll();
-  return { leads };
+  return { session, user, leads };
 };

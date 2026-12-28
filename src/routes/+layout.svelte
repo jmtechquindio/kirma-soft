@@ -5,7 +5,7 @@
   
   let { data, children } = $props();
   
-  const isAuthPage = $derived($page.url.pathname === '/auth');
+  const isAuthPage = $derived($page.url.pathname.startsWith('/auth'));
   const session = $derived(data.session);
 </script>
 

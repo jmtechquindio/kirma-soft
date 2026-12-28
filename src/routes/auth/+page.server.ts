@@ -2,10 +2,11 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals: { safeGetSession } }) => {
-  const { session } = await safeGetSession();
+  const { session, user } = await safeGetSession();
   if (session) {
     throw redirect(303, '/dashboard');
   }
+  return { session, user };
 };
 
 export const actions: Actions = {
