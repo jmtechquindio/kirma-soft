@@ -61,8 +61,8 @@ const PROJECTS = [
     category: 'ia',
     tag: 'Control de Acceso',
     lang: 'Aplicación Web',
-    image: './assets/ugreen-6en1.png',
-    isProduct: true,
+    image: './assets/eventpass-qr.jpg',
+    isProduct: false,
     description: 'Herramienta sencilla para crear y revisar entradas digitales con código QR en eventos.',
     repo: 'https://github.com/jmtechquindio/eventpass-qr',
     live: 'https://jmtechquindio.github.io/eventpass-qr/'
@@ -72,8 +72,8 @@ const PROJECTS = [
     category: 'ia',
     tag: 'Asistente Digital',
     lang: 'Software',
-    image: './assets/asus-expertbook.jpg',
-    isProduct: true,
+    image: './assets/mi-ia-libre.jpg',
+    isProduct: false,
     description: 'Proyecto abierto para usar herramientas de inteligencia artificial de forma práctica y sin complicaciones.',
     repo: 'https://github.com/jmtechquindio/mi-ia-libre',
     live: 'https://jmtechquindio.github.io/mi-ia-libre/'
@@ -83,8 +83,8 @@ const PROJECTS = [
     category: 'ia',
     tag: 'Consultas Legales',
     lang: 'Software',
-    image: './assets/microfono.jpg',
-    isProduct: true,
+    image: './assets/justice-ia.jpg',
+    isProduct: false,
     description: 'Sistema de apoyo pensado para facilitar la búsqueda y lectura de información jurídica en lenguaje claro.',
     repo: 'https://github.com/jmtechquindio/justice-ia',
     live: ''
