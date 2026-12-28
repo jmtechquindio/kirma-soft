@@ -182,12 +182,12 @@
   ];
 
   const whyKirma = [
-    { icon: '⚡', title: 'Optimización Real', desc: 'Medimos cada mejora con KPIs concretos. Demostramos con datos.' },
-    { icon: '💰', title: 'Reducción de Costos', desc: 'ROI positivo desde los primeros meses de implementación.' },
-    { icon: '🔗', title: 'Integración Total', desc: 'Conectamos tus herramientas actuales sin fricción tecnológica.' },
-    { icon: '🎯', title: 'Personalización', desc: 'No usamos plantillas. Diseñamos desde cero para tus objetivos.' },
-    { icon: '🚀', title: 'Innovación', desc: 'Adoptamos las últimas tecnologías de IA para mantenerte adelante.' },
-    { icon: '🛡️', title: 'Soporte', desc: 'Acompañamiento continuo post-lanzamiento. Somos tu socio.' }
+    { icon: Zap, title: 'Optimización Real', desc: 'Medimos cada mejora con KPIs concretos. Demostramos con datos.' },
+    { icon: LineChart, title: 'Reducción de Costos', desc: 'ROI positivo desde los primeros meses de implementación.' },
+    { icon: Network, title: 'Integración Total', desc: 'Conectamos tus herramientas actuales sin fricción tecnológica.' },
+    { icon: Gem, title: 'Personalización', desc: 'No usamos plantillas. Diseñamos desde cero para tus objetivos.' },
+    { icon: Cpu, title: 'Innovación', desc: 'Adoptamos las últimas tecnologías de IA para mantenerte adelante.' },
+    { icon: Shield, title: 'Soporte', desc: 'Acompañamiento continuo post-lanzamiento. Somos tu socio.' }
   ];
 </script>
 
@@ -211,7 +211,7 @@
       <a href="/" class="flex items-center gap-3 group">
         <div class="relative w-9 h-9 flex items-center justify-center">
             <!-- Original Logo SVG -->
-            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full animate-spin-slow">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full transition-transform duration-700 group-hover:rotate-90">
                 <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
                 <circle cx="20" cy="20" r="10" stroke="url(#logoGrad)" stroke-width="1.5" stroke-dasharray="3 2"/>
                 <circle cx="20" cy="20" r="4" fill="url(#logoGrad)"/>
@@ -284,35 +284,35 @@
     </div>
 
     <div class="container mx-auto px-6 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 border border-accent/20 rounded-full text-[10px] font-mono font-bold text-accent mb-10 tracking-[0.2em] uppercase animate-fade-in">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 border border-accent/25 rounded-full text-xs font-mono font-medium text-accent mb-8 tracking-[0.16em] uppercase animate-fade-in">
         <span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
         Automate. Build. Innovate.
       </div>
       
-      <h1 class="text-5xl md:text-8xl font-black text-white mb-8 leading-[0.9] tracking-tight animate-fade-in-up">
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-[0.95] tracking-tight animate-fade-in-up">
         Innovación tecnológica<br />
         <span class="gradient-text mg-gradient-flow">& automatización</span>
       </h1>
       
-      <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed">
+      <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
         Diseñamos soluciones tecnológicas y automatizamos procesos para que las empresas evolucionen al siguiente nivel.
       </p>
       
-      <div class="flex flex-wrap items-center justify-center gap-5 mb-20 animate-fade-in-up">
-        <a href="#services" class="px-10 py-5 bg-gradient-to-r from-accent to-accent-orange text-black font-black rounded-xl shadow-2xl shadow-accent/20 hover:scale-105 transition-all flex items-center gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-16 animate-fade-in-up">
+        <a href="#services" class="px-9 py-4 bg-gradient-to-r from-accent to-accent-orange text-[#0d2431] font-bold rounded-xl shadow-2xl shadow-accent/20 hover:scale-[1.03] transition-all flex items-center gap-2">
           Explorar soluciones <ArrowRight size={18} />
         </a>
-        <a href="#contact" class="px-10 py-5 bg-white/5 border border-white/10 text-white font-bold rounded-xl hover:bg-white/10 transition-all">
+        <a href="#contact" class="px-9 py-4 bg-white/5 border border-[#68ded2]/25 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-[#68ded2]/50 transition-all">
           Solicitar asesoría
         </a>
       </div>
 
       <!-- Stats Grid -->
-      <div class="max-w-4xl mx-auto glass-card rounded-2xl p-8 flex flex-wrap justify-center items-center gap-12 md:gap-20">
+      <div class="max-w-4xl mx-auto glass-card rounded-2xl p-7 flex flex-wrap justify-center items-center gap-10 md:gap-20">
         {#each stats as stat, i}
             <div class="text-center">
                 <div class="text-4xl font-black gradient-text mb-1">{animatedStats[i] ?? stat.value}{stat.suffix}</div>
-                <div class="text-xs font-bold text-gray-500 uppercase tracking-widest">{stat.label}</div>
+                <div class="text-xs font-semibold text-slate-300 uppercase tracking-widest">{stat.label}</div>
             </div>
         {/each}
       </div>
@@ -325,42 +325,42 @@
   </header>
 
   <!-- Technology Section (Intro) -->
-  <section id="tecnologia" class="py-32 border-t border-white/5">
+  <section id="tecnologia" class="py-20 md:py-24 border-t border-white/5">
     <div class="container mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div class="order-2 lg:order-1 relative">
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="glass-card p-6 rounded-2xl translate-y-4 hover:translate-y-0 transition-all duration-500">
-                        <div class="text-3xl mb-4">⚡</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Automatización</div>
+                    <div class="glass-card p-6 rounded-2xl translate-y-3 hover:translate-y-0 transition-all duration-500">
+                        <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-4"><Zap size={20} /></div>
+                        <div class="text-xs font-mono text-slate-300 uppercase tracking-wider">Automatización</div>
                     </div>
-                    <div class="glass-card p-6 rounded-2xl hover:-translate-y-4 transition-all duration-500">
-                        <div class="text-3xl mb-4">🧠</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">I.A. Avanzada</div>
+                    <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-all duration-500">
+                        <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-4"><Bot size={20} /></div>
+                        <div class="text-xs font-mono text-slate-300 uppercase tracking-wider">I.A. Avanzada</div>
                     </div>
-                    <div class="glass-card p-6 rounded-2xl translate-y-8 hover:translate-y-4 transition-all duration-500">
-                        <div class="text-3xl mb-4">🔗</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Integración API</div>
+                    <div class="glass-card p-6 rounded-2xl translate-y-6 hover:translate-y-3 transition-all duration-500">
+                        <div class="w-10 h-10 rounded-xl bg-accent-orange/10 text-accent-orange flex items-center justify-center mb-4"><Network size={20} /></div>
+                        <div class="text-xs font-mono text-slate-300 uppercase tracking-wider">Integración API</div>
                     </div>
-                    <div class="glass-card p-6 rounded-2xl translate-y-4 hover:translate-y-0 transition-all duration-500">
-                        <div class="text-3xl mb-4">📊</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Analytics</div>
+                    <div class="glass-card p-6 rounded-2xl translate-y-3 hover:translate-y-0 transition-all duration-500">
+                        <div class="w-10 h-10 rounded-xl bg-accent-orange/10 text-accent-orange flex items-center justify-center mb-4"><LineChart size={20} /></div>
+                        <div class="text-xs font-mono text-slate-300 uppercase tracking-wider">Analytics</div>
                     </div>
                 </div>
             </div>
             <div class="order-1 lg:order-2">
-                <div class="flex items-center gap-3 mb-6">
+                <div class="flex items-center gap-3 mb-5">
                     <div class="w-10 h-px bg-accent"></div>
-                    <span class="text-[10px] font-mono font-bold text-accent uppercase tracking-widest">Nuestra misión</span>
+                    <span class="text-xs font-mono font-bold text-accent uppercase tracking-widest">Nuestra misión</span>
                 </div>
-                <h2 class="text-4xl md:text-6xl font-black text-white mb-8 leading-tight">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
                     Tecnología que <br />
                     <span class="gradient-text">transforma</span>
                 </h2>
-                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                <p class="text-slate-300 text-lg leading-relaxed mb-5">
                     En KIRMA creemos que la tecnología debe trabajar para las personas, no al revés. Combinamos inteligencia artificial, automatización avanzada y desarrollo de plataformas digitales para mejorar la productividad.
                 </p>
-                <p class="text-gray-400 text-lg leading-relaxed">
+                <p class="text-slate-300 text-lg leading-relaxed">
                     Cada proyecto es único. Analizamos tu contexto, diseñamos soluciones a medida y las implementamos con métricas claras de impacto.
                 </p>
             </div>
@@ -369,15 +369,15 @@
   </section>
 
   <!-- Services Section -->
-  <section id="services" class="py-32 bg-white/[0.02]">
-    <div class="container mx-auto px-6 text-center max-w-4xl mb-20">
-        <div class="flex items-center justify-center gap-3 mb-6">
+  <section id="services" class="py-20 md:py-24 bg-white/[0.02]">
+    <div class="container mx-auto px-6 text-center max-w-4xl mb-14">
+        <div class="flex items-center justify-center gap-3 mb-5">
             <div class="w-10 h-px bg-accent"></div>
-            <span class="text-[10px] font-mono font-bold text-accent uppercase tracking-widest">Lo que hacemos</span>
+            <span class="text-xs font-mono font-bold text-accent uppercase tracking-widest">Lo que hacemos</span>
             <div class="w-10 h-px bg-accent"></div>
         </div>
-        <h2 class="text-4xl md:text-6xl font-black text-white mb-6">Nuestros <span class="gradient-text">Servicios</span></h2>
-        <p class="text-gray-400 text-lg">Soluciones integrales diseñadas para maximizar el rendimiento y la eficiencia de tu empresa.</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white mb-5">Nuestros <span class="gradient-text">Servicios</span></h2>
+        <p class="text-slate-300 text-lg">Soluciones integrales diseñadas para maximizar el rendimiento y la eficiencia de tu empresa.</p>
     </div>
 
     <div class="container mx-auto px-6">
@@ -415,13 +415,13 @@
   </section>
 
   <!-- Use Cases Section -->
-  <section id="casos" class="py-32">
-    <div class="container mx-auto px-6 mb-20 text-center md:text-left">
-        <div class="flex items-center gap-3 mb-6 justify-center md:justify-start">
+  <section id="casos" class="py-20 md:py-24">
+    <div class="container mx-auto px-6 mb-14 text-center md:text-left">
+        <div class="flex items-center gap-3 mb-5 justify-center md:justify-start">
             <div class="w-10 h-px bg-accent"></div>
-            <span class="text-[10px] font-mono font-bold text-accent uppercase tracking-widest">Resultados reales</span>
+            <span class="text-xs font-mono font-bold text-accent uppercase tracking-widest">Resultados reales</span>
         </div>
-        <h2 class="text-4xl md:text-6xl font-black text-white">Casos de <span class="gradient-text">Uso</span></h2>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Casos de <span class="gradient-text">Uso</span></h2>
     </div>
 
     <div class="container mx-auto px-6 space-y-8">
@@ -455,24 +455,26 @@
     </div>
   </section>
 
-  <!-- Why / Nosotros Section -->
-  <section id="nosotros" class="py-32 border-t border-white/5">
-    <div class="container mx-auto px-6 text-center mb-20">
-        <div class="flex items-center justify-center gap-3 mb-6">
-            <div class="w-10 h-px bg-accent"></div>
-            <span class="text-[10px] font-mono font-bold text-accent uppercase tracking-widest">Ventajas competitivas</span>
-            <div class="w-10 h-px bg-accent"></div>
+  <!-- Why / Nosotros Section (Kirma Paper Contrast Band) -->
+  <section id="nosotros" class="py-20 md:py-24 bg-[#f7f8f5] text-[#112330] relative z-10">
+    <div class="container mx-auto px-6 text-center mb-14">
+        <div class="flex items-center justify-center gap-3 mb-5">
+            <div class="w-10 h-px bg-[#0c6672]"></div>
+            <span class="text-xs font-mono font-bold text-[#0c6672] uppercase tracking-widest">Ventajas competitivas</span>
+            <div class="w-10 h-px bg-[#0c6672]"></div>
         </div>
-        <h2 class="text-4xl md:text-6xl font-black text-white mb-6">¿Por qué <span class="gradient-text">KIRMA</span>?</h2>
+        <h2 class="text-4xl md:text-5xl font-black text-[#112330] mb-4">¿Por qué <span class="text-[#0c7a7d]">KIRMA</span>?</h2>
     </div>
 
     <div class="container mx-auto px-6">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {#each whyKirma as item}
-                <div class="glass-card p-10 rounded-3xl hover:-translate-y-1 transition-all">
-                    <div class="text-4xl mb-6">{item.icon}</div>
-                    <h3 class="text-xl font-bold text-white mb-4">{item.title}</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
+                <div class="bg-white border border-[#dfe7e4] p-8 rounded-3xl hover:-translate-y-1 hover:border-[#0c7a7d]/40 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-[#0c6672]/10 text-[#0c6672] flex items-center justify-center mb-6">
+                      <item.icon size={24} />
+                    </div>
+                    <h3 class="text-xl font-bold text-[#112330] mb-3">{item.title}</h3>
+                    <p class="text-[#4a5e66] text-sm leading-relaxed">{item.desc}</p>
                 </div>
             {/each}
         </div>
@@ -480,13 +482,13 @@
   </section>
 
   <!-- Process Section -->
-  <section id="proceso" class="py-32 bg-white/[0.01]">
-    <div class="container mx-auto px-6 mb-20">
-        <div class="flex items-center gap-3 mb-6">
+  <section id="proceso" class="py-20 md:py-24 bg-white/[0.01]">
+    <div class="container mx-auto px-6 mb-14">
+        <div class="flex items-center gap-3 mb-5">
             <div class="w-10 h-px bg-accent"></div>
-            <span class="text-[10px] font-mono font-bold text-accent uppercase tracking-widest">Metodología</span>
+            <span class="text-xs font-mono font-bold text-accent uppercase tracking-widest">Metodología</span>
         </div>
-        <h2 class="text-4xl md:text-6xl font-black text-white">Nuestro <span class="gradient-text">Proceso</span></h2>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Nuestro <span class="gradient-text">Proceso</span></h2>
     </div>
 
     <div class="container mx-auto px-6 relative space-y-12">
@@ -517,7 +519,7 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-32 overflow-hidden relative">
+  <section id="contact" class="py-20 md:py-24 overflow-hidden relative">
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/5 blur-[120px] rounded-full pointer-events-none"></div>
 
     <div class="container mx-auto px-6">
