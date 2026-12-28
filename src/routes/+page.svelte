@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { enhance } from '$app/forms';
   import Particles from '$lib/components/Particles.svelte';
   import { 
@@ -24,6 +25,75 @@
   let loading = $state(false);
   let success = $state(false);
   let mobileMenuOpen = $state(false);
+  let scrollProgress = $state(0);
+  let animatedStats = $state([0, 0, 0]);
+
+  onMount(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Barra de progreso de scroll
+    const updateScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      scrollProgress = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    };
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    // 2. Contadores cinéticos en el Hero
+    const targets = [50, 98, 3];
+    if (prefersReduced) {
+      animatedStats = targets;
+    } else {
+      const start = performance.now();
+      const duration = 1100;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        animatedStats = targets.map((v) => Math.max(1, Math.round(v * eased)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // 3. Scroll Reveal escalonado (Motion Graphics)
+    const revealTargets = Array.from(document.querySelectorAll('section, section .glass-card'));
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('mg-reveal');
+      if (el.classList.contains('glass-card')) {
+        (el as HTMLElement).style.transitionDelay = `${(idx % 4) * 70}ms`;
+      }
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-inview');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealTargets.forEach((el) => io.observe(el));
+
+    // 4. Spotlight interactivo en tarjetas
+    const onPointerMove = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement | null)?.closest('.glass-card') as HTMLElement | null;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('pointermove', onPointerMove);
+      io.disconnect();
+    };
+  });
 
   function handleStaticContact(e: SubmitEvent) {
     e.preventDefault();
@@ -128,6 +198,12 @@
 </svelte:head>
 
 <div class="relative min-h-screen selection:bg-accent selection:text-black">
+  <!-- Motion Graphic Scroll Progress -->
+  <div
+    class="fixed top-0 left-0 h-[2px] z-[1100] bg-gradient-to-r from-accent via-accent-orange to-accent transition-[width] duration-75"
+    style={`width: ${scrollProgress}%`}
+    aria-hidden="true"
+  ></div>
   <Particles />
 
   <!-- Navigation -->
@@ -190,10 +266,21 @@
 
   <!-- Hero Section -->
   <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-    <!-- Glow Effects (matches legacy) -->
+    <!-- Glow & Motion Graphic Effects -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
         <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/20 blur-[100px] rounded-full animate-pulse-slow"></div>
-        <div class="absolute bottom-[10%] left-[-5%] w-[400px] h-[400px] bg-purple-600/10 blur-[80px] rounded-full"></div>
+        <div class="absolute bottom-[10%] left-[-5%] w-[400px] h-[400px] bg-[#0c7a7d]/25 blur-[90px] rounded-full mg-float"></div>
+        <svg viewBox="0 0 800 800" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] opacity-25">
+          <g class="mg-orbit">
+            <circle cx="400" cy="400" r="340" fill="none" stroke="#68ded2" stroke-width="1" stroke-dasharray="6 14" />
+            <circle cx="740" cy="400" r="4" fill="#68ded2" />
+            <circle cx="60" cy="400" r="3" fill="#f4bb60" />
+          </g>
+          <g class="mg-orbit-rev">
+            <circle cx="400" cy="400" r="245" fill="none" stroke="#f4bb60" stroke-width="1" stroke-dasharray="3 10" />
+            <circle cx="400" cy="155" r="3.5" fill="#f4bb60" />
+          </g>
+        </svg>
         <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-50"></div>
     </div>
 
@@ -203,9 +290,9 @@
         Automate. Build. Innovate.
       </div>
       
-      <h1 class="text-5xl md:text-8xl font-black text-white mb-8 leading-[0.9] tracking-tight">
+      <h1 class="text-5xl md:text-8xl font-black text-white mb-8 leading-[0.9] tracking-tight animate-fade-in-up">
         Innovación tecnológica<br />
-        <span class="gradient-text">& automatización</span>
+        <span class="gradient-text mg-gradient-flow">& automatización</span>
       </h1>
       
       <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed">
@@ -223,9 +310,9 @@
 
       <!-- Stats Grid -->
       <div class="max-w-4xl mx-auto glass-card rounded-2xl p-8 flex flex-wrap justify-center items-center gap-12 md:gap-20">
-        {#each stats as stat}
+        {#each stats as stat, i}
             <div class="text-center">
-                <div class="text-4xl font-black gradient-text mb-1">{stat.value}{stat.suffix}</div>
+                <div class="text-4xl font-black gradient-text mb-1">{animatedStats[i] ?? stat.value}{stat.suffix}</div>
                 <div class="text-xs font-bold text-gray-500 uppercase tracking-widest">{stat.label}</div>
             </div>
         {/each}

@@ -37,5 +37,77 @@ h1, h2, h3, h4 {
 }
 
 .glass-card {
-  @apply bg-[#102f3e]/75 border border-[#68ded2]/20 backdrop-blur-xl;
+  @apply bg-[#102f3e]/75 border border-[#68ded2]/20 backdrop-blur-xl relative overflow-hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(104, 222, 210, 0.14), transparent 60%);
+}
+
+.glass-card:hover {
+  border-color: rgba(104, 222, 210, 0.42);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Motion Graphics: Scroll Reveal & Kinetic Effects */
+.mg-reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mg-reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@keyframes mgOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mgOrbitRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes mgFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes mgShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.mg-orbit { animation: mgOrbit 38s linear infinite; transform-origin: center; }
+.mg-orbit-rev { animation: mgOrbitRev 26s linear infinite; transform-origin: center; }
+.mg-float { animation: mgFloat 6s ease-in-out infinite; }
+
+.mg-gradient-flow {
+  background-size: 200% 200%;
+  animation: mgShimmer 6s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .mg-orbit, .mg-orbit-rev, .mg-float, .mg-gradient-flow { animation: none; }
 }
