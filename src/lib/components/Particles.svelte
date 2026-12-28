@@ -15,8 +15,8 @@
 
     const CONFIG = {
       count: 60,
-      color: 'rgba(255, 184, 0, ',
-      colorAlt: 'rgba(120, 0, 255, ',
+      color: 'rgba(104, 222, 210, ',
+      colorAlt: 'rgba(244, 187, 96, ',
       minSize: 1,
       maxSize: 2.5,
       minSpeed: 0.1,
@@ -59,7 +59,7 @@
           if (dist < CONFIG.connectionDistance) {
             const alpha = (1 - dist / CONFIG.connectionDistance) * CONFIG.connectionOpacity;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 184, 0, ${alpha})`;
+            ctx.strokeStyle = `rgba(104, 222, 210, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);

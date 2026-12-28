@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #FFB800;
-  --color-accent-orange: #FF6B00;
-  /* --color-accent-purple: #7800ff; */
+  --color-accent: #68ded2;
+  --color-accent-orange: #f4bb60;
   --font-sans: "Inter", "system-ui", "-apple-system", "sans-serif";
-  --font-mono: "JetBrains Mono", "Fira Code", "monospace";
+  --font-display: "Space Grotesk", "system-ui", "sans-serif";
+  --font-mono: "IBM Plex Mono", "monospace";
 }
 
 :root {
@@ -13,7 +13,11 @@
 }
 
 body {
-  @apply bg-[#050507] text-white antialiased font-sans;
+  @apply bg-[#0d2431] text-[#f5ffff] antialiased font-sans;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
 }
 
 /* Custom Scrollbar */
@@ -24,13 +28,14 @@ body {
   @apply bg-transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-900 rounded-full hover:bg-gray-800;
+  @apply bg-[#102f3e] rounded-full hover:bg-[#0c7a7d];
 }
 
 .gradient-text {
   @apply bg-gradient-to-br from-accent to-accent-orange bg-clip-text text-transparent;
+  font-family: "Bricolage Grotesque", "Space Grotesk", sans-serif;
 }
 
 .glass-card {
-  @apply bg-white/5 border border-white/10 backdrop-blur-xl;
+  @apply bg-[#102f3e]/75 border border-[#68ded2]/20 backdrop-blur-xl;
 }

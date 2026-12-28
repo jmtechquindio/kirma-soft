@@ -106,7 +106,7 @@
   <Particles />
 
   <!-- Navigation -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[1000] h-20 transition-all border-b border-white/5 bg-[#050507]/80 backdrop-blur-xl">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[1000] h-20 transition-all border-b border-[#68ded2]/15 bg-[#0d2431]/80 backdrop-blur-xl">
     <div class="container mx-auto px-6 h-full flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 group">
         <div class="relative w-9 h-9 flex items-center justify-center">
@@ -118,8 +118,8 @@
                 <path d="M20 2 A18 18 0 0 1 38 20" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"/>
                 <defs>
                   <linearGradient id="logoGrad" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFB800"/>
-                    <stop offset="100%" stop-color="#FF6B00"/>
+                    <stop offset="0%" stop-color="#68ded2"/>
+                    <stop offset="100%" stop-color="#f4bb60"/>
                   </linearGradient>
                 </defs>
             </svg>
