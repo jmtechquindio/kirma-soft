@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d2431" />
+  <title>JMTech × Kirma — Tecnología, Sitios Web y Equipos Empresariales</title>
+  <meta name="description" content="Portafolio de proyectos web, automatización, divulgación cultural y equipos empresariales revisados en el Quindío, Colombia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="regen-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <a href="#inicio" class="brand">
+        <img src="./assets/logo-kirma.png" alt="Logo Kirma" class="brand-logo" />
+        <span class="brand-name">JMTech <span class="brand-sep">×</span> Kirma</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#trabajo">Forma de trabajo</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#trabajo">Forma de trabajo</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero principal -->
+    <section id="inicio" class="hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow-pill">
+          <span class="pulse"></span>
+          <span>Quindío, Colombia · Tecnología y Desarrollo Web</span>
+        </div>
+        <h1>
+          Soluciones <em>digitales</em> y equipos confiables para su proyecto.
+        </h1>
+        <p class="hero-lead">
+          Creamos páginas web claras, herramientas de apoyo con inteligencia artificial y
+          ofrecemos portátiles empresariales revisados con el respaldo de <strong>Kirma</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+          <a href="#contacto" class="btn btn-ghost">Solicitar información</a>
+        </div>
+        <dl class="hero-metrics">
+          <div>
+            <dt>Proyectos creados</dt>
+            <dd>50+</dd>
+          </div>
+          <div>
+            <dt>Sitios publicados</dt>
+            <dd>09</dd>
+          </div>
+          <div>
+            <dt>Atención directa</dt>
+            <dd>Quindío, CO</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-stage reveal">
+        <div class="stage-frame">
+          <img src="./assets/dell-3420.jpg" alt="Portátil empresarial Dell Latitude" class="stage-img" />
+          <div class="stage-overlay"></div>
+          <div class="stage-top-tag">
+            <span class="mono">KIRMA-TECH · EQUIPOS</span>
+            <span class="status-dot">Disponible</span>
+          </div>
+          <div class="stage-bottom-card">
+            <div class="stage-kirma-thumb">
+              <img src="./assets/logo-kirma.png" alt="Marca Kirma" />
+            </div>
+            <div>
+              <span class="mono gold-txt">PORTÁTILES Y TECNOLOGÍA</span>
+              <strong>Equipos revisados, garantía y asesoría clara</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección clara: Qué hacemos -->
+    <section id="servicios" class="paper-band reveal">
+      <div class="paper-inner">
+        <div class="section-head">
+          <span class="eyebrow dark">01 / Qué hacemos</span>
+          <h2 class="dark-h2">Trabajo claro, útil y bien presentado.</h2>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card bento-featured spotlight">
+            <div class="bento-copy">
+              <span class="mono teal-txt">EQUIPOS EMPRESARIALES · KIRMA-TECH</span>
+              <h3>Portátiles listos para trabajar</h3>
+              <p>
+                Seleccionamos y revisamos computadores de marcas reconocidas como Dell, ASUS y Lenovo
+                para ofrecer un rendimiento confiable a un precio justo.
+              </p>
+              <a href="https://jmtechquindio.github.io/kirmatech/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                Ver catálogo de KirmaTech ↗
+              </a>
+            </div>
+            <div class="bento-visual">
+              <img src="./assets/asus-expertbook.jpg" alt="Portátil ASUS ExpertBook KirmaTech" />
+            </div>
+          </article>
+
+          <article class="bento-card spotlight">
+            <span class="mono teal-txt">PÁGINAS WEB Y PORTALES</span>
+            <h3>Diseño para todo público</h3>
+            <p>
+              Construimos sitios web rápidos y ordenados que funcionan correctamente tanto en
+              computadores como en teléfonos celulares.
+            </p>
+          </article>
+
+          <article class="bento-card spotlight">
+            <span class="mono teal-txt">AUTOMATIZACIÓN E IA</span>
+            <h3>Herramientas prácticas</h3>
+            <p>
+              Desarrollamos programas sencillos que ayudan a organizar documentos, responder dudas
+              frecuentes y ahorrar tiempo en tareas diarias.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="section reveal">
+      <div class="section-head row-between">
+        <div>
+          <span class="eyebrow">02 / Portafolio</span>
+          <h2>Proyectos publicados</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+          <button class="filter-btn" data-filter="kirma" type="button">Kirma</button>
+          <button class="filter-btn" data-filter="territorio" type="button">Cultura y Turismo</button>
+          <button class="filter-btn" data-filter="ia" type="button">Web y Software</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
+
+    <!-- Forma de trabajo -->
+    <section id="trabajo" class="section reveal">
+      <div class="section-head">
+        <span class="eyebrow">03 / Forma de trabajo</span>
+        <h2>Cómo desarrollamos cada proyecto</h2>
+      </div>
+      <div class="arch-grid">
+        <div class="arch-item spotlight">
+          <span class="mono aqua-txt">01 · CLARIDAD</span>
+          <h3>Diseño fácil de entender</h3>
+          <p>Priorizamos textos directos, buena lectura y navegación sencilla para cualquier visitante.</p>
+        </div>
+        <div class="arch-item spotlight">
+          <span class="mono gold-txt">02 · CONFIANZA</span>
+          <h3>Código ordenado y seguro</h3>
+          <p>Mantenemos cada proyecto documentado, actualizado y con copias de respaldo en GitHub.</p>
+        </div>
+        <div class="arch-item spotlight">
+          <span class="mono aqua-txt">03 · RESULTADOS</span>
+          <h3>Publicación rápida</h3>
+          <p>Dejamos su sitio funcionando en línea con tiempos de carga bajos y listo para compartir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section reveal">
+      <div class="contact-banner spotlight">
+        <div class="contact-copy">
+          <span class="eyebrow">04 / Contacto</span>
+          <h2>¿Desea iniciar un proyecto o consultar un equipo?</h2>
+          <p>
+            Puede revisar todos nuestros proyectos abiertos en GitHub o visitar la tienda en línea de KirmaTech.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://github.com/jmtechquindio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Ver perfil en GitHub ↗
+          </a>
+          <a href="https://jmtechquindio.github.io/kirmatech/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Ir a KirmaTech ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="./assets/logo-kirma.png" alt="Kirma" class="footer-logo" />
+      <span>© <span id="year"></span> JMTech Quindío × Kirma</span>
+    </div>
+    <span class="mono footer-meta">Armenia, Quindío · Colombia</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
