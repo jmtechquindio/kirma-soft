@@ -56,13 +56,11 @@
       requestAnimationFrame(step);
     }
 
-    // 3. Scroll Reveal escalonado (Motion Graphics)
-    const revealTargets = Array.from(document.querySelectorAll('section, section .glass-card'));
+    // 3. Scroll Reveal escalonado solo en tarjetas (nunca ocultar secciones completas)
+    const revealTargets = Array.from(document.querySelectorAll('section .glass-card'));
     revealTargets.forEach((el, idx) => {
       el.classList.add('mg-reveal');
-      if (el.classList.contains('glass-card')) {
-        (el as HTMLElement).style.transitionDelay = `${(idx % 4) * 70}ms`;
-      }
+      (el as HTMLElement).style.transitionDelay = `${(idx % 4) * 60}ms`;
     });
 
     const io = new IntersectionObserver(
@@ -74,7 +72,7 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.01, rootMargin: '80px 0px' }
     );
     revealTargets.forEach((el) => io.observe(el));
 
@@ -456,8 +454,8 @@
     </div>
   </section>
 
-  <!-- Why Section -->
-  <section id="why" class="py-32 border-t border-white/5">
+  <!-- Why / Nosotros Section -->
+  <section id="nosotros" class="py-32 border-t border-white/5">
     <div class="container mx-auto px-6 text-center mb-20">
         <div class="flex items-center justify-center gap-3 mb-6">
             <div class="w-10 h-px bg-accent"></div>
