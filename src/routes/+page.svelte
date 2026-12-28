@@ -132,6 +132,7 @@
         <a href="#casos" class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-all rounded-lg hover:bg-white/5">Casos</a>
         <a href="#proceso" class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-all rounded-lg hover:bg-white/5">Proceso</a>
         <a href="#nosotros" class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-all rounded-lg hover:bg-white/5">Nosotros</a>
+        <a href="/portafolio/" data-sveltekit-reload class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-all rounded-lg hover:bg-white/5">Portafolio</a>
         <a href="#contact" class="ml-4 px-5 py-2.5 bg-gradient-to-r from-accent to-accent-orange rounded-lg text-sm font-bold text-black shadow-lg shadow-accent/20 hover:scale-105 active:scale-95 transition-all">
           Contacto
         </a>
